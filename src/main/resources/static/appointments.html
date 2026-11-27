@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Appointments · OPD Desk</title><link rel="stylesheet" href="/css/style.css"><script src="/js/api.js" defer></script><script src="/js/appointments.js" defer></script></head>
+<body>
+  <header class="site-header"><a class="brand" href="/">OPD Desk</a><nav><a href="/patients.html">Patients</a><a class="active" href="/appointments.html">Appointments</a><a href="/consultation.html">Consultations</a></nav></header>
+  <main class="container"><div class="page-heading"><div><p class="eyebrow">Visit schedule</p><h1>Appointments</h1><p>Book a visit and keep track of today's schedule.</p></div><span id="today-label" class="date-chip"></span></div>
+    <div id="message" class="message" role="status" aria-live="polite" hidden></div>
+    <section class="panel"><h2>Book an appointment</h2><form id="appointment-form" class="form-grid">
+      <label>Patient<select id="patient-id" name="patientId" required><option value="">Loading patients…</option></select></label>
+      <label>Doctor<select id="doctor-id" name="doctorId" required><option value="">Loading doctors…</option></select></label>
+      <label>Appointment date and time<input id="appointment-time" name="appointmentTime" type="datetime-local" required></label>
+      <div class="form-actions"><button class="button" type="submit">Book appointment</button></div>
+    </form></section>
+    <section class="panel"><div class="section-heading"><div><h2>Today's appointments</h2><p class="muted">Visits are listed by appointment time.</p></div></div>
+      <div class="table-wrap"><table><thead><tr><th>Time</th><th>Patient</th><th>Doctor</th><th>Status</th><th></th></tr></thead><tbody id="appointments-body"><tr><td colspan="5" class="empty">Loading appointments…</td></tr></tbody></table></div>
+    </section>
+  </main><footer>OPD Mini Module · Spring Boot demo</footer>
+</body></html>

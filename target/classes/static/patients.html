@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Patients · OPD Desk</title><link rel="stylesheet" href="/css/style.css"><script src="/js/api.js" defer></script><script src="/js/patients.js" defer></script></head>
+<body>
+  <header class="site-header"><a class="brand" href="/">OPD Desk</a><nav><a class="active" href="/patients.html">Patients</a><a href="/appointments.html">Appointments</a><a href="/consultation.html">Consultations</a></nav></header>
+  <main class="container"><div class="page-heading"><div><p class="eyebrow">Patient records</p><h1>Patients</h1><p>Register a patient or search the existing list.</p></div></div>
+    <div id="message" class="message" role="status" aria-live="polite" hidden></div>
+    <section class="panel"><h2>Register patient</h2><form id="patient-form" class="form-grid">
+      <label>Full name<input name="name" maxlength="100" required autocomplete="name" placeholder="e.g. Ravi Shah"></label>
+      <label>Gender<select name="gender" required><option value="">Select gender</option><option value="MALE">Male</option><option value="FEMALE">Female</option><option value="OTHER">Other</option></select></label>
+      <label>Age<input name="age" type="number" min="0" max="120" required placeholder="34"></label>
+      <label>Phone number<input name="phone" type="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" required placeholder="10 digit number"></label>
+      <div class="form-actions"><button class="button" type="submit">Register patient</button></div>
+    </form></section>
+    <section class="panel"><div class="section-heading"><div><h2>Patient list</h2><p class="muted">Search matches names and phone numbers.</p></div><label class="search-label">Search<input id="search" type="search" placeholder="Name or phone"></label></div>
+      <div class="table-wrap"><table><thead><tr><th>Name</th><th>Gender</th><th>Age</th><th>Phone</th></tr></thead><tbody id="patients-body"><tr><td colspan="4" class="empty">Loading patients…</td></tr></tbody></table></div>
+    </section>
+  </main><footer>OPD Mini Module · Spring Boot demo</footer>
+</body></html>

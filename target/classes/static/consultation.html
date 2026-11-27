@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Consultation · OPD Desk</title><link rel="stylesheet" href="/css/style.css"><script src="/js/api.js" defer></script><script src="/js/consultation.js" defer></script></head>
+<body>
+  <header class="site-header"><a class="brand" href="/">OPD Desk</a><nav><a href="/patients.html">Patients</a><a href="/appointments.html">Appointments</a><a class="active" href="/consultation.html">Consultations</a></nav></header>
+  <main class="container"><div class="page-heading"><div><p class="eyebrow">Visit record</p><h1>Consultation</h1><p>Record the visit summary and review completed consultations.</p></div></div>
+    <div id="message" class="message" role="status" aria-live="polite" hidden></div>
+    <section class="panel"><h2>Complete a visit</h2><p id="visit-context" class="muted">Open this page from a booked appointment to enter its summary.</p><form id="consultation-form" class="form-grid" hidden>
+      <label>Blood pressure<input name="bloodPressure" maxlength="20" required placeholder="120/80"></label>
+      <label>Temperature (°F)<input name="temperature" type="number" min="0" max="999.99" step="0.01" required placeholder="98.6"></label>
+      <label class="full-width">Notes<textarea name="notes" maxlength="1000" rows="4" placeholder="Short visit notes (optional)"></textarea></label>
+      <div class="form-actions"><button class="button" type="submit">Complete consultation</button></div>
+    </form></section>
+    <section class="panel"><div class="section-heading"><div><h2>Completed consultation history</h2><p class="muted">Choose a patient to see their completed visits.</p></div><label class="search-label">Patient<select id="history-patient"><option value="">Select patient</option></select></label></div>
+      <div class="table-wrap"><table><thead><tr><th>Completed</th><th>Appointment</th><th>Doctor</th><th>Blood pressure</th><th>Temperature</th><th>Notes</th></tr></thead><tbody id="history-body"><tr><td colspan="6" class="empty">Select a patient to view history.</td></tr></tbody></table></div>
+    </section>
+  </main><footer>OPD Mini Module · Spring Boot demo</footer>
+</body></html>
